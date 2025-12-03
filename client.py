@@ -22,18 +22,9 @@ class WeatherClient:
             "current_weather": "true"
         }
 
-        # ---------------------------------------------------------
-        # TODO: WRITE YOUR CODE HERE
-        # ---------------------------------------------------------
-        # logic needed:
-        # 1. Use 'await self.session.get(...)' with the url and params
-        # 2. Use 'await response.json()' to get the data
-        # 3. Extract the temperature from data["current_weather"]["temperature"]
-        # 4. Return the temperature
-        
-        # REMOVE THIS 'pass' WHEN YOU START CODING
-        pass 
-        # ---------------------------------------------------------
+        async with self.session.get(self.base_url, params=params) as response:
+            data = await response.json()
+            return data["current_weather"]["temperature"]
 
     async def close(self):
         """Closes the session to free up resources."""
