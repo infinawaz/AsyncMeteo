@@ -1,12 +1,14 @@
 # AsyncMeteo
 
-AsyncMeteo is a simple asynchronous Python client for fetching weather data using the [Open-Meteo API](https://open-meteo.com/).
+AsyncMeteo is a full-stack weather application powered by FastAPI and the [Open-Meteo API](https://open-meteo.com/). It features a modern, responsive frontend and provides detailed weather metrics including Air Quality Index (AQI).
 
 ## Features
 
-- Asynchronous requests using `aiohttp`.
-- Fetches current temperature for given coordinates.
-- Concurrent fetching support.
+- **Modern Frontend**: Glassmorphism design with responsive UI.
+- **Detailed Weather**: Temperature, Wind Speed, Wind Direction, Humidity, and Weather Code.
+- **Air Quality Index (AQI)**: Real-time AQI data with color-coded indicators.
+- **City Search**: Built-in geocoding to search for any city worldwide.
+- **Asynchronous**: Built on `aiohttp` and `FastAPI` for high performance.
 
 ## Installation
 
@@ -27,28 +29,29 @@ AsyncMeteo is a simple asynchronous Python client for fetching weather data usin
 
 3. Install dependencies:
    ```bash
-   pip install aiohttp
+   pip install fastapi uvicorn aiohttp
    ```
 
 ## Usage
 
-See `test.py` for a complete example.
+### Run the Application
 
-```python
-import asyncio
-from client import WeatherClient
+Start the FastAPI server:
+```bash
+uvicorn app:app --reload
+```
 
-async def main():
-    client = WeatherClient()
-    
-    # Fetch weather for London
-    temp = await client.get_weather(51.50, -0.12)
-    print(f"London Temperature: {temp}°C")
-    
-    await client.close()
+Open your browser and navigate to: [http://localhost:8000](http://localhost:8000)
 
-if __name__ == "__main__":
-    asyncio.run(main())
+### API Usage
+
+You can also use the API endpoints directly:
+
+- **Get Weather**: `GET /api/weather?city={city_name}`
+
+Example:
+```bash
+curl "http://localhost:8000/api/weather?city=London"
 ```
 
 ## License
